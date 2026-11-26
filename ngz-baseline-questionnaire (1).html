@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next GenerationZ · Starting Point Questionnaire</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap');
+
+  :root{
+    --bg:#F1F2F4;
+    --surface:#FFFFFF;
+    --ink:#1F2328;
+    --ink-soft:#555C66;
+    --ink-faint:#8A919B;
+    --accent:#C8102E;
+    --accent-dark:#9E0C24;
+    --accent-tint:#FBE7EA;
+    --good:#2F6B57;
+    --border:#D9DCE1;
+    --border-soft:#E7E9ED;
+    --danger:#B3261E;
+    --danger-tint:#FCEAE8;
+    --serif:'Fraunces', Georgia, serif;
+    --sans:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --mono:'IBM Plex Mono', ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-padding-top:90px;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px 100px;}
+
+  .progress-bar{position:sticky;top:0;z-index:50;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--border-soft);}
+  .progress-inner{max-width:760px;margin:0 auto;padding:0 20px;}
+  .progress-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;}
+  .progress-label{font-family:var(--mono);font-size:12px;color:var(--ink-soft);}
+  .progress-pct{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--accent-dark);}
+  .track{height:3px;background:var(--border);border-radius:2px;overflow:hidden;}
+  .fill{height:100%;width:0;background:var(--accent);transition:width .3s ease;}
+  .save-note{font-size:12px;color:var(--ink-faint);margin-top:6px;min-height:16px;}
+
+  .hero{padding:44px 0 8px;}
+  .eyebrow{font-family:var(--mono);font-size:12.5px;color:var(--accent-dark);margin:0 0 10px;}
+  h1{font-family:var(--serif);font-weight:600;font-size:32px;line-height:1.2;margin:0 0 12px;}
+  .hero p{font-size:15px;color:var(--ink-soft);max-width:58ch;margin:0;}
+
+  .callout{background:var(--surface);border:1px solid var(--border-soft);border-left:3px solid var(--accent);border-radius:10px;padding:18px 20px;margin:24px 0 0;font-size:14px;color:var(--ink-soft);}
+  .callout p{margin:0 0 8px;}
+  .callout ul{margin:6px 0 10px;padding-left:20px;}
+  .callout li{margin-bottom:6px;}
+  .callout strong{color:var(--ink);font-weight:600;}
+  .consent{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:14px 16px;border:1px solid var(--border);border-radius:10px;background:var(--surface);font-size:14px;color:var(--ink);cursor:pointer;}
+  .consent input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent);flex:none;}
+
+  section{margin-top:44px;}
+  h2{font-family:var(--serif);font-size:23px;font-weight:600;margin:0 0 8px;}
+  .section-desc{font-size:14px;color:var(--ink-soft);margin:0 0 20px;max-width:60ch;}
+
+  .card{background:var(--surface);border:1px solid var(--border-soft);border-radius:12px;padding:22px;}
+  .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .field{display:flex;flex-direction:column;gap:6px;}
+  .field.full{grid-column:1 / -1;}
+  label.lab{font-size:13px;font-weight:600;color:var(--ink-soft);}
+  input[type=text],input[type=email]{font-family:var(--sans);font-size:15px;color:var(--ink);background:#FAFAFB;border:1px solid var(--border);border-radius:8px;padding:10px 12px;width:100%;}
+  input[type=text]:focus,input[type=email]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-tint);}
+  .hint{font-size:12.5px;color:var(--ink-faint);}
+
+  .pillrow{display:flex;flex-wrap:wrap;gap:8px;}
+  .pill{position:relative;}
+  .pill input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;}
+  .pill span{display:block;font-size:13.5px;padding:8px 14px;border-radius:20px;border:1px solid var(--border);background:#FAFAFB;color:var(--ink-soft);transition:background .12s,border-color .12s;}
+  .pill:hover span{border-color:var(--accent);}
+  .pill input:checked + span{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:500;}
+  .pill input:focus-visible + span{outline:3px solid var(--accent-tint);outline-offset:1px;}
+
+  .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 18px;background:var(--surface);border:1px solid var(--border-soft);border-radius:12px;padding:18px 20px;margin-bottom:22px;}
+  .legend div{font-size:12.5px;color:var(--ink-soft);}
+  .legend b{font-family:var(--mono);font-weight:600;color:var(--accent-dark);margin-right:6px;}
+
+  .item{background:var(--surface);border:1px solid var(--border-soft);border-radius:12px;padding:18px 20px;margin-bottom:10px;}
+  .item.answered{border-color:var(--good);}
+  .item-top{display:flex;gap:12px;margin-bottom:14px;}
+  .item-num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink-faint);min-width:20px;padding-top:2px;}
+  .item-text{font-size:15px;line-height:1.55;margin:0;}
+  .scale{display:grid;grid-template-columns:repeat(5,1fr) 1.3fr;gap:6px;}
+  .opt{position:relative;display:block;}
+  .opt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;}
+  .face{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;padding:10px 2px 8px;border:1px solid var(--border);border-radius:10px;background:#FAFAFB;text-align:center;font-size:11px;line-height:1.25;color:var(--ink-soft);transition:background .12s,border-color .12s;}
+  .face .num{font-family:var(--mono);font-weight:600;font-size:15px;color:var(--ink);}
+  .opt:hover .face{border-color:var(--accent);}
+  .opt input:checked + .face{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .opt input:checked + .face .num{color:#fff;}
+  .opt input:focus-visible + .face{outline:3px solid var(--accent-tint);outline-offset:1px;}
+  .opt.na .face{background:transparent;border-style:dashed;}
+  .opt.na input:checked + .face{background:var(--ink-soft);border-color:var(--ink-soft);border-style:solid;}
+
+  .missing{border-color:var(--danger) !important;box-shadow:0 0 0 3px var(--danger-tint);}
+  .pblock{margin-bottom:28px;}
+  .pblock-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+  .pblock-head h3{font-family:var(--serif);font-size:19px;margin:0;font-weight:600;}
+  .linkbtn{background:none;border:none;color:var(--accent-dark);font:500 13.5px var(--sans);cursor:pointer;padding:6px 2px;text-decoration:underline;}
+  .btn{font:600 15px var(--sans);border-radius:10px;padding:13px 22px;cursor:pointer;border:1px solid var(--accent);}
+  .btn.primary{background:var(--accent);color:#fff;}
+  .btn.primary:hover:not(:disabled){background:var(--accent-dark);}
+  .btn.ghost{background:var(--surface);color:var(--accent-dark);}
+  .btn:disabled{opacity:.55;cursor:default;}
+  .btn:focus-visible,.linkbtn:focus-visible{outline:3px solid var(--accent-tint);outline-offset:2px;}
+  .actions{margin-top:28px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;}
+  .status{display:none;font-size:14px;padding:12px 14px;border-radius:8px;background:var(--danger-tint);color:var(--danger);max-width:60ch;}
+  .status.show{display:block;}
+  .thanks{display:none;margin-top:44px;}
+  .thanks h2{margin-bottom:10px;}
+  .thanks p{color:var(--ink-soft);max-width:58ch;}
+  .testnote{font-family:var(--mono);font-size:12px;color:var(--ink-faint);margin-top:16px;}
+
+  .roles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px;}
+  .role{text-align:left;font-family:var(--sans);background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px;cursor:pointer;display:flex;flex-direction:column;gap:8px;color:var(--ink);transition:border-color .12s,box-shadow .12s;}
+  .role strong{font-family:var(--serif);font-size:19px;font-weight:600;}
+  .role span{font-size:14px;color:var(--ink-soft);}
+  .role:hover{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-tint);}
+  .role:focus-visible{outline:3px solid var(--accent-tint);outline-offset:2px;border-color:var(--accent);}
+  .switch{margin:14px 0 0;}
+  @media (max-width:560px){
+    .roles{grid-template-columns:1fr;}
+    h1{font-size:26px;}
+    .field-grid{grid-template-columns:1fr;}
+    .card{padding:16px;}
+    .item{padding:16px 14px;}
+    .scale{gap:4px;}
+    .face{font-size:10px;padding:9px 1px 7px;}
+  }
+  /* self report (screen + print) */
+  .rpt{background:var(--surface);border:1px solid var(--border-soft);border-radius:12px;padding:24px;margin-top:22px;color:var(--ink);}
+  .rpt-top{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-soft);border-bottom:1px solid var(--border-soft);padding-bottom:8px;margin-bottom:14px;}
+  .rpt h3{font-family:var(--serif);font-size:24px;line-height:1.15;margin:0 0 4px;font-weight:600;}
+  .rpt h4{font-size:15px;margin:18px 0 4px;font-weight:600;}
+  .rpt .sub{color:var(--ink-soft);font-size:13.5px;margin:0 0 8px;}
+  .rpt .note{background:#F6F7F8;border-radius:8px;padding:10px 14px;margin:12px 0;color:var(--ink-soft);font-size:13px;}
+  .rpt .note b{color:var(--ink);}
+  .rpt table{border-collapse:collapse;width:100%;font-size:13px;}
+  .rpt th{text-align:left;font-weight:600;color:var(--ink-soft);border-bottom:1px solid var(--ink);padding:5px 8px 5px 0;font-size:12px;}
+  .rpt td{border-bottom:1px solid var(--border-soft);padding:5px 8px 5px 0;vertical-align:top;}
+  .rpt td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600;}
+  .rpt .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;font-size:13px;}
+  .rpt .two h5{font-size:13px;margin:0 0 6px;}
+  .rpt ul{margin:0;padding-left:16px;} .rpt li{margin-bottom:3px;}
+  .rpt svg{width:100%;height:auto;display:block;}
+  .rpt-foot{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-faint);border-top:1px solid var(--border-soft);padding-top:6px;margin-top:16px;}
+  .dlbar{margin-top:18px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;}
+  .dlbar .hint{font-size:13px;color:var(--ink-faint);}
+  @media print{
+    @page{size:A4;margin:11mm;}
+    body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .progress-bar,#main,#roleScreen,.thanks > h2,.thanks > p,.dlbar{display:none !important;}
+    .wrap{max-width:none;padding:0;}
+    .thanks{margin-top:0;}
+    .rpt{border:none;padding:0;margin:0;border-radius:0;font-size:9.5pt;}
+    .rpt h3{font-size:21px;}
+    .rpt h4{margin:10px 0 3px;font-size:13px;}
+    .rpt .note{padding:8px 12px;margin:8px 0;font-size:11.5px;}
+    .rpt .sub{font-size:12px;margin-bottom:5px;}
+    .rpt svg{width:68%;margin:0 auto 0 0;}
+    .rpt table{font-size:11px;}
+    .rpt td{padding:2px 8px 2px 0;}
+    .rpt .two{font-size:11.5px;gap:14px;}
+    .rpt-foot{margin-top:10px;}
+  }
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important;} }
+</style>
+</head>
+<body>
+
+<div class="progress-bar">
+  <div class="progress-inner">
+    <div class="progress-top"><span class="progress-label">Progress</span><span class="progress-pct" id="pct">0%</span></div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <div class="save-note" id="saveNote"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div id="roleScreen" style="display:none">
+    <div class="hero">
+      <p class="eyebrow">Coca-Cola İçecek × MCT Türkiye · Next GenerationZ 2026–2027</p>
+      <h1>Starting point questionnaire</h1>
+      <p>Please choose the option that describes you. Participants need about four minutes; managers need about a minute per participant.</p>
+    </div>
+    <div class="roles">
+      <button class="role" type="button" data-role="p"><strong>I am a program participant</strong><span>Fifteen short questions about how often you do certain things at work.</span></button>
+      <button class="role" type="button" data-role="m"><strong>I am a manager of a participant</strong><span>Five short questions about each participant you manage.</span></button>
+    </div>
+  </div>
+
+  <div id="main" style="display:none">
+    <div class="hero">
+      <p class="eyebrow">Coca-Cola İçecek × MCT Türkiye · Next GenerationZ 2026–2027</p>
+      <h1 id="heroTitle"></h1>
+      <p id="heroText"></p>
+      <p class="switch"><button class="linkbtn" id="switchRole" type="button">Wrong form? Go back</button></p>
+    </div>
+
+    <div class="callout" id="consentBody"></div>
+    <label class="consent" id="consentBox" for="consent">
+      <input type="checkbox" id="consent">
+      <span>I have read how my answers and report will be shared, and I agree to take part.</span>
+    </label>
+
+    <div id="formRoot"></div>
+
+    <div class="actions">
+      <button class="btn primary" id="submitBtn" type="button">Submit questionnaire</button>
+      <div class="status" id="status" role="alert"></div>
+    </div>
+  </div>
+
+  <div class="thanks" id="thanks">
+    <h2>Thank you</h2>
+    <p id="thanksText"></p>
+    <div class="dlbar" id="dlbar" style="display:none">
+      <button class="btn primary" id="dlBtn" type="button">Download my report (PDF)</button>
+      <span class="hint">In the window that opens, choose “Save as PDF” as the destination.</span>
+    </div>
+    <div class="rpt" id="selfReport" style="display:none"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   CONFIG
+   Paste the Google Apps Script Web App URL below.
+   Until then nothing is sent (the payload is printed to the console).
+   ============================================================ */
+const SUBMIT_URL = "";
+const FORM_VERSION = "ngz-baseline-v1";
+const CONSENT_VERSION = "2026-11-v2";
+const TIME_WINDOW = "last 3 months";
+
+/* ---------- Content ---------- */
+const ITEMS = [
+  {code:"SL1", cap:"Self-leadership",          self:"I kept going and looked for a solution when things got difficult."},
+  {code:"SL2", cap:"Self-leadership",          self:"I took the initiative to get the support or information I needed to do my job well."},
+  {code:"SL3", cap:"Self-leadership",          self:"I worked with people who think or work differently from me without judging or labelling them."},
+  {code:"CT1", cap:"Critical thinking",        self:"I came up with more than one option, including unusual ones, before making a decision."},
+  {code:"CT2", cap:"Critical thinking",        self:"I explained the risks and likely consequences of the option I recommended."},
+  {code:"CT3", cap:"Critical thinking",        self:"I kept asking questions until I had the information I needed to understand a problem."},
+  {code:"IT1", cap:"Influence and trust",      self:"I stood by my opinion and explained it with strong arguments, even when most people disagreed."},
+  {code:"IT2", cap:"Influence and trust",      self:"I did what I said I would do, when I said I would do it."},
+  {code:"IT3", cap:"Influence and trust",      self:"I helped a group move toward a shared decision in a discussion."},
+  {code:"AI1", cap:"Working with AI",          self:"I started using new tools, such as Copilot, in my work soon after they became available to me."},
+  {code:"AI2", cap:"Working with AI",          self:"I checked AI-generated output for errors before using it."},
+  {code:"AI3", cap:"Working with AI",          self:"I took responsibility for decisions I made with the help of AI."},
+  {code:"GC1", cap:"Growth and change",        self:"I asked for feedback on my work without being asked."},
+  {code:"GC2", cap:"Growth and change",        self:"I set goals that stretched me and accepted challenging tasks."},
+  {code:"GC3", cap:"Growth and change",        self:"I started improvements in my own area of work, such as simplifying or removing unnecessary steps."}
+];
+const MGR_CODES = ["SL1","CT2","IT1","AI1","GC3"];
+const MGR_TEXT = {
+  SL1:"kept going and looked for a solution when things got difficult.",
+  CT2:"explained the risks and likely consequences of the option they recommended.",
+  IT1:"stood by their opinion and explained it with strong arguments, even when most people disagreed.",
+  AI1:"started using new tools, such as Copilot, in their work soon after they became available.",
+  GC3:"started improvements in their own area of work, such as simplifying or removing unnecessary steps."
+};
+const SCALE = [
+  {v:"1",l:"Almost never"},{v:"2",l:"Rarely"},{v:"3",l:"Sometimes"},{v:"4",l:"Often"},{v:"5",l:"Almost always"}
+];
+const TENURE = ["Less than 1 year","1–3 years","3–5 years","5+ years"];
+const KNOWN  = ["Less than 3 months","3–12 months","More than 1 year"];
+
+/* ---------- Mode ---------- */
+let MODE = null;
+
+/* ---------- Helpers ---------- */
+function el(tag, props, ...kids){
+  const e = document.createElement(tag);
+  for(const [k,v] of Object.entries(props || {})){
+    if(k === "class") e.className = v;
+    else if(k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if(v === true) e.setAttribute(k, "");
+    else if(v !== false && v != null) e.setAttribute(k, v);
+  }
+  kids.flat().forEach(c => { if(c == null || c === false) return; e.append(c.nodeType ? c : document.createTextNode(c)); });
+  return e;
+}
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function uid(){ return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+function normEmail(s){ return (s||"").trim().toLowerCase(); }
+function validEmail(s){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); }
+function newParticipant(){ return {id:uid(), name:"", email:"", known:"", answers:{}}; }
+
+/* ---------- State ---------- */
+let state = {consent:false, me:{}, answers:{}, order:null, participants:[]};
+let KEY = "";
+const nameSpans = {};
+
+function loadDraft(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw){ const s = JSON.parse(raw); if(s && s.version === FORM_VERSION) state = s.state; }
+  }catch(e){}
+}
+let saveTimer;
+function scheduleSave(){
+  updateProgress();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    try{
+      localStorage.setItem(KEY, JSON.stringify({version:FORM_VERSION, state}));
+      const t = new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+      document.getElementById("saveNote").textContent = "Draft saved on this device · " + t;
+    }catch(e){}
+  }, 500);
+}
+function clearDraft(){ try{ localStorage.removeItem(KEY); }catch(e){} }
+
+/* ---------- Progress ---------- */
+function progressPct(){
+  let total = 1, done = state.consent ? 1 : 0;
+  const has = v => (v||"").toString().trim().length > 0;
+  if(MODE === "p"){
+    const f = ["name","email","mgrName","mgrEmail","country","func","tenure"];
+    total += f.length + ITEMS.length;
+    f.forEach(k => { if(has(state.me[k])) done++; });
+    done += ITEMS.filter(i => state.answers[i.code]).length;
+  }else{
+    total += 2;
+    ["name","email"].forEach(k => { if(has(state.me[k])) done++; });
+    state.participants.forEach(p => {
+      total += 3 + MGR_CODES.length;
+      if(has(p.name)) done++; if(has(p.email)) done++; if(p.known) done++;
+      done += MGR_CODES.filter(c => p.answers[c]).length;
+    });
+  }
+  return Math.round(done / total * 100);
+}
+function updateProgress(){
+  const p = progressPct();
+  document.getElementById("fill").style.width = p + "%";
+  document.getElementById("pct").textContent = p + "%";
+}
+
+/* ---------- UI builders ---------- */
+function textField(label, id, value, onInput, o={}){
+  const input = el("input", {type:o.type||"text", id, value:value||"", placeholder:o.placeholder||"", autocomplete:o.autocomplete||"off", inputmode:o.inputmode||null});
+  input.addEventListener("input", () => onInput(input.value));
+  return el("div", {class:"field" + (o.full ? " full" : "")}, el("label",{class:"lab",for:id}, label), input, o.hint ? el("span",{class:"hint"},o.hint) : null);
+}
+function pills(label, id, name, options, value, onPick, full=true){
+  const row = el("div", {class:"pillrow", id, role:"radiogroup", "aria-label":label});
+  options.forEach((o,i) => {
+    const iid = id + "-" + i;
+    const inp = el("input", {type:"radio", name, id:iid, value:o});
+    if(value === o) inp.checked = true;
+    inp.addEventListener("change", () => onPick(o));
+    row.append(el("label", {class:"pill", for:iid}, inp, el("span",{}, o)));
+  });
+  return el("div", {class:"field" + (full ? " full" : "")}, el("span",{class:"lab"}, label), row);
+}
+function scale(name, value, onPick, naLabel){
+  const wrap = el("div", {class:"scale", role:"radiogroup"});
+  SCALE.forEach(s => {
+    const id = name + "-" + s.v;
+    const inp = el("input", {type:"radio", name, id, value:s.v});
+    if(value === s.v) inp.checked = true;
+    inp.addEventListener("change", () => onPick(s.v));
+    wrap.append(el("label", {class:"opt", for:id}, inp, el("span",{class:"face"}, el("span",{class:"num"}, s.v), el("span",{}, s.l))));
+  });
+  const id = name + "-NA";
+  const inp = el("input", {type:"radio", name, id, value:"NA"});
+  if(value === "NA") inp.checked = true;
+  inp.addEventListener("change", () => onPick("NA"));
+  wrap.append(el("label", {class:"opt na", for:id}, inp, el("span",{class:"face"}, el("span",{class:"num"}, "–"), el("span",{}, naLabel))));
+  return wrap;
+}
+function itemCard(n, textNode, name, value, onPick, naLabel, idAttr){
+  const card = el("div", {class:"item" + (value ? " answered" : ""), id:idAttr},
+    el("div",{class:"item-top"}, el("span",{class:"item-num"}, String(n).padStart(2,"0")), el("p",{class:"item-text"}, textNode)),
+    scale(name, value, v => { card.classList.add("answered"); onPick(v); }, naLabel)
+  );
+  return card;
+}
+function legend(naText){
+  return el("div",{class:"legend"},
+    el("div",{}, el("b",{},"1"), "Almost never: once or not at all"),
+    el("div",{}, el("b",{},"2"), "Rarely: usually not, even when the chance came"),
+    el("div",{}, el("b",{},"3"), "Sometimes: some times yes, some times no"),
+    el("div",{}, el("b",{},"4"), "Often: most times when the chance came"),
+    el("div",{}, el("b",{},"5"), "Almost always: my standard way of working"),
+    el("div",{}, el("b",{},"–"), naText)
+  );
+}
+
+/* ---------- Render ---------- */
+function renderParticipant(){
+  const root = document.getElementById("formRoot");
+  root.innerHTML = "";
+  const me = state.me;
+  const set = k => v => { me[k] = v; scheduleSave(); };
+
+  const about = el("section", {},
+    el("h2",{}, "About you"),
+    el("p",{class:"section-desc"}, "Your email is used to send you your personal report and to match your answers with your manager’s."),
+    el("div",{class:"card"}, el("div",{class:"field-grid"},
+      textField("Full name","f-name",me.name,set("name"),{autocomplete:"name"}),
+      textField("Work email","f-email",me.email,set("email"),{type:"email",autocomplete:"email",inputmode:"email"}),
+      textField("Country","f-country",me.country,set("country"),{autocomplete:"country-name"}),
+      textField("Function or department","f-func",me.func,set("func")),
+      textField("Your manager’s full name","f-mgrName",me.mgrName,set("mgrName"),{hint:"The person who answers five questions about you."}),
+      textField("Your manager’s work email","f-mgrEmail",me.mgrEmail,set("mgrEmail"),{type:"email",inputmode:"email"}),
+      pills("Time in your current role","g-tenure","tenure",TENURE,me.tenure,v => { me.tenure = v; scheduleSave(); })
+    ))
+  );
+
+  const qs = el("section", {},
+    el("h2",{}, "Fifteen behaviours"),
+    el("p",{class:"section-desc"}, "Think about the " + TIME_WINDOW + ". How often did you do each of the following? Describe what actually happened, not what you intended."),
+    legend("No opportunity: this situation did not come up")
+  );
+  state.order.forEach((code,i) => {
+    const it = ITEMS.find(x => x.code === code);
+    qs.append(itemCard(i+1, it.self, "q-" + code, state.answers[code], v => { state.answers[code] = v; scheduleSave(); }, "No opportunity", "item-" + code));
+  });
+  root.append(about, qs);
+}
+
+function renderManager(){
+  const root = document.getElementById("formRoot");
+  root.innerHTML = "";
+  Object.keys(nameSpans).forEach(k => delete nameSpans[k]);
+  const me = state.me;
+  const set = k => v => { me[k] = v; scheduleSave(); };
+
+  root.append(el("section", {},
+    el("h2",{}, "About you"),
+    el("div",{class:"card"}, el("div",{class:"field-grid"},
+      textField("Your full name","f-m-name",me.name,set("name"),{autocomplete:"name"}),
+      textField("Your work email","f-m-email",me.email,set("email"),{type:"email",autocomplete:"email",inputmode:"email"})
+    ))
+  ));
+
+  const sec = el("section", {},
+    el("h2",{}, "Your view on each participant"),
+    el("p",{class:"section-desc"}, "Think about the " + TIME_WINDOW + ". How often did this person show each behaviour? Five short questions per participant. If you manage more than one participant, add them below."),
+    legend("Not observed: I have not seen this")
+  );
+  state.participants.forEach((p, idx) => {
+    nameSpans[p.id] = [];
+    const block = el("div", {class:"pblock", id:"blk-" + p.id});
+    const head = el("div",{class:"pblock-head"}, el("h3",{}, "Participant " + (idx+1)));
+    if(state.participants.length > 1){
+      head.append(el("button",{class:"linkbtn",type:"button",onclick:() => {
+        if(confirm("Remove this participant and their answers?")){
+          state.participants = state.participants.filter(x => x.id !== p.id);
+          renderManager(); scheduleSave();
+        }
+      }}, "Remove"));
+    }
+    const setP = k => v => { p[k] = v; if(k === "name") nameSpans[p.id].forEach(s => s.textContent = v.trim() || "This person"); scheduleSave(); };
+    const card = el("div",{class:"card",style:"margin-bottom:12px"}, el("div",{class:"field-grid"},
+      textField("Participant’s full name", p.id + "-name", p.name, setP("name")),
+      textField("Participant’s work email", p.id + "-email", p.email, setP("email"), {type:"email",inputmode:"email"}),
+      pills("How long have you worked with this person?", p.id + "-known", "known-" + p.id, KNOWN, p.known, v => { p.known = v; scheduleSave(); })
+    ));
+    block.append(head, card);
+    state.order.forEach((code,i) => {
+      const span = el("span",{}, p.name.trim() || "This person");
+      nameSpans[p.id].push(span);
+      const text = el("span",{}, span, " " + MGR_TEXT[code]);
+      block.append(itemCard(i+1, text, "q-" + p.id + "-" + code, p.answers[code], v => { p.answers[code] = v; scheduleSave(); }, "Not observed", "item-" + p.id + "-" + code));
+    });
+    sec.append(block);
+  });
+  sec.append(el("button",{class:"btn ghost",type:"button",onclick:() => {
+    state.participants.push(newParticipant()); renderManager(); scheduleSave();
+    const last = state.participants[state.participants.length-1];
+    setTimeout(() => { const b = document.getElementById("blk-" + last.id); if(b) b.scrollIntoView({behavior:"smooth",block:"start"}); }, 30);
+  }}, "+ Add another participant"));
+  root.append(sec);
+}
+
+/* ---------- Validation ---------- */
+function validate(){
+  document.querySelectorAll(".missing").forEach(e => e.classList.remove("missing"));
+  const bad = []; let emailProblem = false, dupProblem = false;
+  const mark = id => { const e = document.getElementById(id); if(e){ e.classList.add("missing"); bad.push(e); } };
+  const need = (val, id) => { if(!(val||"").toString().trim()) mark(id); };
+  const needEmail = (val, id) => { const v = normEmail(val); if(!v) mark(id); else if(!validEmail(v)){ mark(id); emailProblem = true; } };
+
+  if(!state.consent) mark("consentBox");
+  if(MODE === "p"){
+    const m = state.me;
+    need(m.name,"f-name"); needEmail(m.email,"f-email"); need(m.country,"f-country"); need(m.func,"f-func");
+    need(m.mgrName,"f-mgrName"); needEmail(m.mgrEmail,"f-mgrEmail"); need(m.tenure,"g-tenure");
+    if(normEmail(m.email) && normEmail(m.email) === normEmail(m.mgrEmail)){ mark("f-mgrEmail"); dupProblem = true; }
+    ITEMS.forEach(i => { if(!state.answers[i.code]) mark("item-" + i.code); });
+  }else{
+    const m = state.me;
+    need(m.name,"f-m-name"); needEmail(m.email,"f-m-email");
+    const seen = new Set();
+    state.participants.forEach(p => {
+      need(p.name, p.id + "-name"); needEmail(p.email, p.id + "-email"); need(p.known, p.id + "-known");
+      const e = normEmail(p.email);
+      if(e){
+        if(seen.has(e) || e === normEmail(m.email)){ mark(p.id + "-email"); dupProblem = true; }
+        seen.add(e);
+      }
+      MGR_CODES.forEach(c => { if(!p.answers[c]) mark("item-" + p.id + "-" + c); });
+    });
+  }
+  let msg = "";
+  if(bad.length) msg = "Please complete the highlighted fields.";
+  if(emailProblem) msg += " Please check that the email addresses are written correctly.";
+  if(dupProblem) msg += " Each email address should appear only once and should belong to a different person.";
+  return {ok: bad.length === 0, bad, msg: msg.trim()};
+}
+
+/* ---------- Participant self report (browser-side, own answers only) ---------- */
+const SHORT_ITEM = {
+  SL1:"Keep going and look for a solution when things get difficult",
+  SL2:"Take initiative to get support or information",
+  SL3:"Work with different people without labelling",
+  CT1:"Come up with more than one option",
+  CT2:"Explain risks and consequences of my recommendation",
+  CT3:"Keep asking questions to understand a problem",
+  IT1:"Stand by my opinion with strong arguments",
+  IT2:"Do what I said I would do",
+  IT3:"Help a group reach a shared decision",
+  AI1:"Start using new tools, such as Copilot, early",
+  AI2:"Check AI output for errors before using it",
+  AI3:"Take responsibility for AI-assisted decisions",
+  GC1:"Ask for feedback without being asked",
+  GC2:"Set stretching goals, accept challenges",
+  GC3:"Start improvements in my own area"
+};
+const CAP_NAMES = ["Self-leadership","Critical thinking","Influence and trust","Working with AI","Growth and change"];
+function escH(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function renderSelfReport(){
+  const m = state.me;
+  const val = c => { const v = state.answers[c]; return (v && v !== "NA") ? Number(v) : null; };
+  const caps = CAP_NAMES.map(n => {
+    const its = ITEMS.filter(i => i.cap === n);
+    const vs = its.map(i => val(i.code)).filter(v => v !== null);
+    return {n, its, avg: vs.length ? vs.reduce((a,b) => a+b, 0) / vs.length : null};
+  });
+  const INK="#1F2328", FAINT="#8A919B", RED="#C8102E", SLATE="#3B4A5A", GRID="#E7E9ED";
+  const x0=215, W=360, rh=46, h=rh*5+24, X = v => x0 + (v-1)/4*W;
+  let svg = `<svg viewBox="0 0 690 ${h}" role="img" aria-label="Average self-rating per capability">`;
+  for(let v=1; v<=5; v++){ const x = X(v); svg += `<line x1="${x}" x2="${x}" y1="18" y2="${18+rh*5}" stroke="${GRID}"/><text x="${x}" y="13" font-size="9" fill="${FAINT}" text-anchor="middle">${v}</text>`; }
+  caps.forEach((c,i) => {
+    const cy = 24 + i*rh + rh/2 - 3;
+    svg += `<text x="0" y="${cy+4}" font-size="11" font-weight="600" fill="${INK}">${escH(c.n)}</text>`;
+    if(c.avg !== null){
+      svg += `<rect x="${X(1)}" y="${cy-7}" width="${X(c.avg)-X(1)}" height="14" rx="3" fill="${SLATE}"/>`;
+      c.its.forEach(i => { const v = val(i.code); if(v !== null) svg += `<circle cx="${X(v)}" cy="${cy}" r="4.2" fill="#fff" stroke="${RED}" stroke-width="1.6"/>`; });
+      svg += `<text x="${x0+W+16}" y="${cy+4}" font-size="12" font-weight="700" fill="${INK}">${c.avg.toFixed(1)}</text>`;
+    }else{
+      svg += `<text x="${x0+W+16}" y="${cy+4}" font-size="11" fill="${FAINT}">no data</text>`;
+    }
+  });
+  svg += `</svg>`;
+
+  const rows = caps.map(c => c.its.map((i,k) => {
+    const v = state.answers[i.code];
+    return `<tr><td style="white-space:nowrap">${k===0 ? "<b>"+escH(c.n)+"</b>" : ""}</td><td>${escH(SHORT_ITEM[i.code])}</td><td class="n">${v === "NA" ? "–" : escH(v)}</td></tr>`;
+  }).join("")).join("");
+
+  const hi = ITEMS.filter(i => val(i.code) === 5);
+  const lo = ITEMS.filter(i => { const v = val(i.code); return v !== null && v <= 3; }).sort((a,b) => val(a.code) - val(b.code)).slice(0,4);
+  const li = (arr, withVal) => arr.length ? arr.map(i => `<li>${escH(SHORT_ITEM[i.code])}${withVal ? ` <span style="color:${FAINT}">(${val(i.code)})</span>` : ""}</li>`).join("") : `<li style="list-style:none;color:${FAINT};margin-left:-16px">None</li>`;
+  const date = new Date().toLocaleDateString("en-GB", {day:"numeric", month:"long", year:"numeric"});
+  const meta = [m.func, m.country].map(x => (x||"").trim()).filter(Boolean).map(escH).join(" · ");
+
+  document.getElementById("selfReport").innerHTML = `
+    <div class="rpt-top"><span>Starting Point · your self-view</span><span>${escH(date)}</span></div>
+    <h3>${escH((m.name||"").trim())}</h3>
+    <p class="sub">${meta}</p>
+    <div class="note"><b>This page shows your own answers only.</b> Your manager’s view of five of the same behaviours will be added to your full report, which MCT Türkiye prepares once your manager has answered. The full report is shared with you and your manager. This is a starting point, not a score.</div>
+    <h4>Your self-view across the five capabilities</h4>
+    <p class="sub">Bars show the average of your answers in each capability (1 = almost never, 5 = almost always, over the last 3 months). Each ring is one behaviour.</p>
+    ${svg}
+    <div class="two" style="margin-top:6px">
+      <div><h5>Almost always (5)</h5><ul>${li(hi,false)}</ul></div>
+      <div><h5>Lowest four (3 or below)</h5><ul>${li(lo,true)}</ul></div>
+    </div>
+    <h4>All fifteen answers</h4>
+    <table><tr><th>Capability</th><th>Behaviour</th><th style="text-align:right">Rating</th></tr>${rows}</table>
+    <p class="sub" style="margin-top:6px">“–” means you had no opportunity to do this in the last 3 months. It is left out of the averages.</p>
+    <div class="rpt-foot"><span>Next GenerationZ · MCT Türkiye × Coca-Cola İçecek</span><span>Your answers only</span></div>`;
+  document.getElementById("selfReport").style.display = "block";
+  document.getElementById("dlbar").style.display = "flex";
+}
+function downloadSelfReport(){
+  const old = document.title;
+  document.title = "NGZ Starting Point - " + ((state.me.name||"").trim() || "report");
+  const restore = () => { document.title = old; window.removeEventListener("afterprint", restore); };
+  window.addEventListener("afterprint", restore);
+  window.print();
+}
+
+/* ---------- Submit ---------- */
+function buildPayload(){
+  const base = {form:FORM_VERSION, consent_version:CONSENT_VERSION, consent:true, time_window:TIME_WINDOW, submitted_at:new Date().toISOString(), page_language:"en"};
+  if(MODE === "p"){
+    const m = state.me;
+    return Object.assign(base, {
+      role:"participant",
+      respondent:{name:m.name.trim(), email:normEmail(m.email), country:m.country.trim(), function:m.func.trim(), time_in_role:m.tenure},
+      manager:{name:m.mgrName.trim(), email:normEmail(m.mgrEmail)},
+      answers:Object.fromEntries(ITEMS.map(i => [i.code, state.answers[i.code]]))
+    });
+  }
+  return Object.assign(base, {
+    role:"manager",
+    respondent:{name:state.me.name.trim(), email:normEmail(state.me.email)},
+    participants:state.participants.map(p => ({
+      name:p.name.trim(), email:normEmail(p.email), time_worked_together:p.known,
+      answers:Object.fromEntries(MGR_CODES.map(c => [c, p.answers[c]]))
+    }))
+  });
+}
+
+async function send(payload){
+  if(!SUBMIT_URL){ console.warn("SUBMIT_URL is empty: nothing was sent.", payload); return {test:true}; }
+  // Apps Script web apps do not return CORS headers: no-cors still delivers the request,
+  // the response cannot be read, so success is assumed unless the network call throws.
+  await fetch(SUBMIT_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload)});
+  return {test:false};
+}
+
+function showStatus(msg){ const s = document.getElementById("status"); s.textContent = msg; s.classList.toggle("show", !!msg); }
+
+async function onSubmit(){
+  showStatus("");
+  const v = validate();
+  if(!v.ok){
+    showStatus(v.msg);
+    v.bad[0].scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  const btn = document.getElementById("submitBtn");
+  btn.disabled = true; btn.textContent = "Sending…";
+  try{
+    const res = await send(buildPayload());
+    clearDraft();
+    document.getElementById("main").style.display = "none";
+    document.getElementById("fill").style.width = "100%";
+    document.getElementById("pct").textContent = "100%";
+    document.getElementById("saveNote").textContent = "";
+    document.getElementById("thanksText").textContent = MODE === "p"
+      ? "Your answers have been received. Below is your own report, based on your answers only: you can download it as a PDF. Once your manager has answered, MCT Türkiye prepares your full report and sends it to you and to your manager. You will answer the same questions again near the end of the program."
+      : "Your answers have been received. The participants will see them next to their own in their personal reports. MCT Türkiye will send you each participant’s report, and you will answer your five questions again at the online closing in March.";
+    document.getElementById("thanks").style.display = "block";
+    if(MODE === "p") renderSelfReport();
+    window.scrollTo({top:0});
+  }catch(err){
+    btn.disabled = false; btn.textContent = "Submit questionnaire";
+    showStatus("Your answers could not be sent. Please check your connection and try again. If the problem continues, contact your program coordinator. Your answers are saved on this device.");
+  }
+}
+
+/* ---------- Init ---------- */
+function start(mode){
+  MODE = mode; KEY = "ngz-baseline-" + MODE;
+  state = {consent:false, me:{}, answers:{}, order:null, participants:[]};
+  document.getElementById("roleScreen").style.display = "none";
+  document.querySelector(".progress-bar").style.display = "block";
+  document.getElementById("main").style.display = "block";
+  loadDraft();
+  const codes = MODE === "p" ? ITEMS.map(i => i.code) : MGR_CODES;
+  if(!state.order || state.order.length !== codes.length || !codes.every(c => state.order.includes(c))) state.order = shuffle(codes);
+  if(MODE === "m" && (!state.participants || !state.participants.length)) state.participants = [newParticipant()];
+  state.me = state.me || {};
+
+  const isP = MODE === "p";
+  document.getElementById("heroTitle").textContent = isP ? "Your starting point" : "Your view as a manager";
+  document.getElementById("heroText").textContent = isP
+    ? "Fifteen short questions about how often you show certain behaviours at work. It takes about four minutes."
+    : "Five short questions about each participant you manage, on the same behaviours they answer about themselves. It takes about a minute per participant.";
+
+  document.getElementById("consentBody").innerHTML = isP
+    ? `<p><strong>Before you start</strong></p>
+       <p>This questionnaire is the starting point of the Next GenerationZ program. It is not a performance evaluation. There are no right answers: describe what you actually did, not what you intended to do.</p>
+       <ul>
+         <li>This questionnaire is not anonymous. MCT Türkiye analyses your named answers and prepares your personal report.</li>
+         <li>Your report shows your answers and your manager’s view of the same behaviours side by side, and the two areas where they differ most. <strong>You will see your manager’s answers in it.</strong></li>
+         <li><strong>Your personal report is shared with you and with your manager.</strong> MCT sends it to both of you. Your manager will see your own answers.</li>
+         <li>Group-level results, with no individual answers, go only to the CCI HR team and the program consultants. They are used to shape the program for the group.</li>
+         <li>Individual results are not used for performance, promotion or pay decisions.</li>
+         <li>The same questions are asked again near the end of the program to show change.</li>
+       </ul>`
+    : `<p><strong>Before you start</strong></p>
+       <p>You are asked about the behaviours of the participant(s) you manage, as you have observed them. This is not a performance evaluation.</p>
+       <ul>
+         <li>This questionnaire is not anonymous. MCT Türkiye analyses the named answers and prepares each participant’s personal report.</li>
+         <li><strong>Your answers are not anonymous to the participant:</strong> they appear next to the participant’s own answers in their report.</li>
+         <li><strong>You will receive each participant’s personal report</strong>, including the participant’s own answers. MCT sends it to you and to the participant. The report is for your shared conversation about development and is confidential to the two of you.</li>
+         <li>Group-level results, with no individual answers, go only to the CCI HR team and the program consultants.</li>
+         <li>Individual results are not used for performance, promotion or pay decisions.</li>
+         <li>The same five questions are asked again at the online closing in March.</li>
+       </ul>`;
+
+  const cb = document.getElementById("consent");
+  cb.checked = !!state.consent;
+  cb.onchange = () => { state.consent = cb.checked; document.getElementById("consentBox").classList.remove("missing"); scheduleSave(); };
+
+  const root = document.getElementById("formRoot");
+  const unmark = e => { const m = e.target.closest(".missing"); if(m) m.classList.remove("missing"); };
+  root.oninput = unmark; root.onchange = unmark;
+
+  if(isP) renderParticipant(); else renderManager();
+  document.getElementById("submitBtn").onclick = onSubmit;
+  document.getElementById("dlBtn").onclick = downloadSelfReport;
+  document.getElementById("switchRole").onclick = () => { location.href = location.pathname; };
+  updateProgress();
+  window.scrollTo({top:0});
+}
+
+(function init(){
+  const pre = new URLSearchParams(location.search).get("r");
+  if(pre === "p" || pre === "m"){ start(pre); return; }
+  document.querySelector(".progress-bar").style.display = "none";
+  document.getElementById("roleScreen").style.display = "block";
+  document.querySelectorAll(".role").forEach(b => b.addEventListener("click", () => start(b.dataset.role)));
+})();
+</script>
+</body>
+</html>

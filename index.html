@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ekiplerin Beş Temel Aksaklığı Envanteri</title>
+<style>
+/* ===== MCT TEMA DEĞİŞKENLERİ (mct.com.tr ekran görüntüsünden örneklendi) ===== */
+:root{
+  --primary:#5c152c;   /* bordo: istatistik bandı, vurgular */
+  --accent:#741f2e;    /* logo kırmızısı */
+  --link:#5c152c;
+  --bg:#e6e6e6; --card:#fff; --ink:#222; --head:#3a3a3a; --mut:#666; --line:#d4d4d4;
+  --ok:#15803d; --bad:#b91c1c;
+  --c1:#8a8a8a; --c2:#741f2e; --c3:#c58a2b; --c4:#2f6f4f;
+  --font:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font)}
+header{background:#fff;color:var(--head);border-bottom:1px solid var(--line);padding:18px 20px}
+header .band{display:none}
+header .w{max-width:840px;margin:0 auto}
+header h1{margin:0;font-size:1.5rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;line-height:1.2;color:var(--head)}
+header p{margin:4px 0 0;color:var(--accent);font-weight:700;font-style:italic;letter-spacing:.3px}
+.stats{background:var(--primary);color:#fff;text-align:center;padding:22px 20px;font-size:.95rem;letter-spacing:2px;text-transform:uppercase}
+.stats b{display:block;font-size:2.2rem;letter-spacing:0}
+main{max-width:840px;margin:0 auto;padding:20px}
+.info{background:var(--card);border-left:4px solid var(--primary);padding:14px 18px;border-radius:6px;margin-bottom:18px}
+.info h2{margin:0 0 4px;font-size:.95rem;letter-spacing:1px;text-transform:uppercase;color:var(--primary)}
+.info ul{margin:6px 0 0;padding-left:20px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin-bottom:14px}
+.q.done{border-color:var(--ok)}.q.over{border-color:var(--bad)}
+.qh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.qh h3{margin:0;font-size:1rem;font-weight:600;color:var(--primary)}
+.badge{white-space:nowrap;font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:99px;background:#eceef0;color:var(--mut)}
+.q.done .badge{background:#dcfce7;color:var(--ok)}.q.over .badge{background:#fee2e2;color:var(--bad)}
+.opt{display:flex;align-items:center;gap:10px;margin-top:10px}
+.opt .l{font-weight:700;width:18px;color:var(--mut)}
+.opt .t{flex:1}
+label.opt{cursor:pointer}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:30px;height:30px;border:1px solid var(--line);background:#fff;border-radius:6px;font-size:1.1rem;cursor:pointer}
+.step button:hover{background:#eef0f2}
+.step input{width:46px;height:30px;text-align:center;border:1px solid var(--line);border-radius:6px;font-size:1rem}
+.bar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 20px;box-shadow:0 -4px 12px rgba(0,0,0,.05)}
+.bar .inner{max-width:840px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.btn{background:#fff;color:var(--primary);border:2px solid var(--primary);border-radius:3px;padding:10px 22px;font:700 .95rem var(--font);cursor:pointer;text-transform:uppercase;letter-spacing:1.5px}
+.btn:hover:not(:disabled){background:var(--primary);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.sec{border-width:1px}
+#res{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:14px}
+.card h3{margin-top:0;color:var(--primary)}
+.row{display:flex;align-items:center;gap:10px;margin:10px 0}
+.row .n{width:140px;font-weight:600}
+.track{flex:1;background:#eceef0;height:22px;border-radius:4px;overflow:hidden}
+.fill{height:100%;transition:width .5s}
+.row .v{width:44px;text-align:right;font-weight:700}
+.top{border-width:2px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cols h4{margin:0 0 6px;color:var(--link)}
+.cols ul{margin:0;padding-left:20px}
+.tbl{width:100%;border-collapse:collapse;font-size:.9rem}
+.tbl th,.tbl td{border:1px solid var(--line);padding:4px 6px;text-align:center}
+.tbl th{background:#eef0f2;color:var(--primary)}
+.tbl td.b{font-weight:700}
+.small{color:var(--mut);font-size:.9rem}
+footer{max-width:840px;margin:0 auto;padding:22px 20px 30px;text-align:center;color:var(--mut);font-size:.82rem;border-top:1px solid var(--line)}
+@media(max-width:600px){.cols{grid-template-columns:1fr}.row .n{width:90px}}
+@media print{.bar,.noprint{display:none}body{background:#fff}}
+
+.opt select{height:34px;border:1px solid var(--line);border-radius:4px;font:1rem var(--font);padding:0 8px;background:#fff;min-width:64px}
+.opt select.set{border-color:var(--primary);font-weight:700}
+.msg{margin-top:10px;font-size:.88rem;color:var(--bad)}
+.thr{position:absolute;top:-6px;bottom:-6px;border-left:2px dashed var(--head)}
+.track.rel{position:relative;overflow:visible;height:26px}
+.track.rel .fill{border-radius:4px}
+.tag{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:99px;background:#eceef0;color:var(--mut);white-space:nowrap}
+.tag.up{background:var(--primary);color:#fff}
+.circle{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--mut);margin-top:8px}
+.legend b{color:var(--primary)}
+.scale{display:flex;gap:6px;margin-top:10px}
+.scale label{flex:1;text-align:center;cursor:pointer}
+.scale input{position:absolute;opacity:0;pointer-events:none}
+.scale span{display:block;border:1px solid var(--line);border-radius:4px;padding:6px 2px;font-weight:700;background:#fff;transition:.12s}
+.scale small{display:block;font-size:.68rem;font-weight:400;color:var(--mut);line-height:1.1;margin-top:2px}
+.scale label:hover span{border-color:var(--primary)}
+.scale input:checked+span{background:var(--primary);color:#fff;border-color:var(--primary)}
+.scale input:checked+span small{color:#fff}
+.scale input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.q .num{color:var(--accent);font-weight:700;margin-right:6px}
+.lv{font-size:.78rem;font-weight:700;padding:2px 10px;border-radius:99px;color:#fff}
+.lv.h{background:#2f7d4f}.lv.m{background:#c58a2b}.lv.l{background:#b3261e}
+.mk{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed #555}
+.track.rel{position:relative;overflow:visible}
+textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:6px;padding:10px;font:1rem var(--font);resize:vertical}
+.dimcard{border-left:6px solid var(--c)}
+.pl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{background:#eef0f2;border-radius:99px;padding:4px 6px 4px 12px;font-size:.88rem}
+.chip button{border:0;background:none;color:var(--bad);cursor:pointer;font-size:1rem}
+@media(max-width:600px){.scale small{display:none}}
+</style>
+</head><body>
+<header><div class="w"><h1>Ekiplerin Beş Temel Aksaklığı Envanteri</h1><p>MCT · Management Centre Türkiye</p></div></header>
+<div class="stats" id="band"></div>
+<main>
+ <div id="form">
+  <div class="info"><h2>Giriş</h2><p style="margin:6px 0 0">Bu değerlendirmenin birincil amacı, size ekibinizin benzersiz güçlü yanları ve gelişim alanları açısından görüş sağlamaktır. Bu değerlendirmeyi yönettiğiniz veya birlikte çalıştığınız ekibinizi düşünerek doldurunuz. Daha doğru ve tüme dayalı bir analiz için tüm ekibinizin değerlendirmeyi doldurmasını önermekteyiz. Değerlendirmenin kendisi ilginç bir perspektif sağlarken diğer yanda en önemli yaklaşımı, belli konular etrafında alevlendireceği tartışmadır.</p></div>
+  <div class="info"><h2>Talimatlar</h2><ul>
+   <li>Her bir ifadeye bir not atayın. Bu aracın doğru puanlanması açısından zorunludur.</li>
+   <li>Lütfen ifadeleri dürüst şekilde değerlendirin ve mümkün olduğunca objektif davranın. Yanıtlarınıza özen gösterin ancak her bir yanıt için aşırı vakit harcamayın. “İlk hissettiğiniz” genellikle en iyi yanıttır.</li>
+   <li>Her bir ifadenin ekibinize uygunluğunu belirtmek üzere aşağıdaki göstergeden faydalanın. En doğru yanıtları temsil etmesi maksadıyla tüm göstergelerden (1-5) faydalanmayı unutmayın.</li>
+   <li>Değerlendirme 15 dakikadan uzun sürmemelidir.</li></ul>
+   <div class="legend"><span><b>1</b> Asla</span><span><b>2</b> Nadiren</span><span><b>3</b> Zaman zaman</span><span><b>4</b> Genellikle</span><span><b>5</b> Daima</span></div></div>
+  <div id="qs"></div>
+ </div>
+ <div id="res">
+  <div class="card" id="prof"></div>
+  <div class="card"><h3>Ortalama Puanlar</h3><div id="bars"></div>
+   <p class="small">Kesik çizgiler 3.25 ve 3.75 eşiklerini gösterir. Yüksek: 3.75 ve üzeri · Orta: 3.25–3.74 · Düşük: 3.24 ve aşağısı</p></div>
+  <div id="eval"></div>
+  <div class="card"><h3>Ekip Ortalaması</h3>
+   <p class="small">Ekibin tümü değerlendirmeyi doldurduysa her katılımcıyı kaydedin; ortalama ekip puanı, bireylerin puanlarının ortalaması olarak hesaplanır. Kayıtlar yalnızca bu tarayıcıda saklanır.</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="pname" placeholder="Katılımcı adı (isteğe bağlı)" style="flex:1;min-width:180px;padding:8px;border:1px solid var(--line);border-radius:6px;font:1rem var(--font)">
+   <button class="btn sec" onclick="addP()">Bu katılımcıyı kaydet</button></div>
+   <div class="pl" id="pl"></div><div id="team"></div></div>
+  <div class="card"><h3>Bu Sonuçları Değerlendirdiğinizde…</h3>
+   <p><b>1.</b> Ekibinizde hangi aksaklıkların öncelikli olduğunu tespit ettiniz? Sizce bunun çıkış noktası nedir?</p><textarea id="n1"></textarea>
+   <p><b>2.</b> Öncelikle odaklanılması gereken aksaklıklar konusunda sorumlu yönetici olarak size ne gibi sorumluluklar düştüğüne inanıyorsunuz?</p><textarea id="n2"></textarea>
+   <p><b>3.</b> Bu aksaklıkların iyileştirilmesi için nasıl hedefler koyar, hangi stratejileri belirler ve ne gibi aksiyonlar alırsınız?</p><textarea id="n3"></textarea></div>
+  <div class="noprint" style="display:flex;gap:10px;flex-wrap:wrap">
+   <button class="btn sec" onclick="back()">← Cevapları Düzenle</button>
+   <button class="btn sec" onclick="window.print()">Yazdır / PDF</button>
+   <button class="btn sec" onclick="newP()">Yeni Katılımcı Başlat</button>
+   <button class="btn sec" onclick="resetAll()">Her Şeyi Sıfırla</button></div>
+ </div>
+</main>
+<footer>212 310 17 00 · www.mct.com.tr · info@mct.com.tr</footer>
+<div class="bar" id="bar"><div class="inner"><span id="prog" class="small"></span><button class="btn" id="go" disabled onclick="show()">Sonucu Göster</button></div></div>
+<script>
+const D={"s": ["Ekip elemanları hatalarını kabullenmekteler.", "Ekip elemanları konuları tartışırken heyecanlıdır ve düşüncelerini sakınmazlar.", "Ekip elemanları birbirlerinin katkı ve başarılarını ifade etmede istekliler.", "Ekip toplantıları ilginç ve iddialı geçmekte (sıkıcı değiller).", "Ekip toplantıları sırasında en önemli - ve zor- konular tartışılmakta.", "Ekip elemanları birbirleriyle zayıf yanları hakkında savunmaya geçmeden konuşabilmekteler.", "Ekip elemanları çatışmaya sebep olabilecek durumlarda dahi görüşlerini dile getirmekteler.", "Ekip elemanları bir diğerinin verimsiz davranışlarına dikkat çekmekteler.", "Ekip yüksek performans açısından üne sahip.", "Ekip elemanları çekinmeden yardım isteyebilmekteler.", "Ekip elemanları toplantılardan, üzerinde mutabık kalınan kararlardan herkesin ikna olduğuna dair güvenle ayrılmaktalar.", "Tartışmalar esnasında ekip elemanları birbirlerini bu sonuç ve görüşlere nasıl ulaştıkları konusunda sorgulamaktalar.", "Ekip elemanları kendi sorumluluk alanları dahilinde bir diğerinden bilgi istemekteler.", "Ekip ortak hedefleri yakalayamadığında her bir eleman, ekip performansını artırmak amacıyla kişisel sorumluluk üstlenmekte.", "Ekip elemanları, ekip çıkarı için kendi çıkarlarından fedakarlık etmeye hevesliler.", "Ekip elemanları, sorumluluk alanlarındaki sorunlar hakkında iş arkadaşlarıyla yüzleşmekteler.", "Ekip elemanları bir diğerinin becerileri ve uzmanlığını kabul etmekte ve bunlardan faydalanmaktalar.", "Ekip elemanları toplantılar esnasında birbirlerinin görüşlerini almakta.", "Ekip elemanları tartışmaları net kararlar ile sonlandırmakta ve bunları hayata geçirmekte.", "Ekip elemanları mevcut yaklaşımları ve yöntemleri hakkında birbirlerine sorular sormaktalar.", "Ekip, zayıf performanslı kişilerin gelişim beklentisini hissetmelerini sağlamakta.", "Ekip elemanları birbirlerinden özür dilemekten kaçınmamaktalar.", "Ekip elemanları rağbet görmeyebilecek görüşleri rahatlıkla grupla paylaşabilmekteler.", "Ekip, yön ve öncelikler konusunda net.", "Ekip elemanları katkılarının takdir edilmesini talep etmekte.", "Ekibin tüm elemanları aynı yüksek standartlara yönlendirilmekteler.", "Ekip çatışma olduğunda, bir diğer konuya geçmeden önce meseleyle yüzleşmekte ve uğraşmakta.", "Ekip ortak hedefler etrafında toplanmış durumda.", "Ekip sürekli olarak hedeflerini yakalamakta.", "Ekip, kesin bilgi mevcut olmadığında dahi karara varabilmekte.", "Ekip elemanları bireysel başarıdan ziyade ortak başarıya değer vermekteler.", "Ekip elemanları birbirlerine karşı açık ve gerçekler.", "Ekip elemanları kendi kişisel yaşamlarını diğerleri ile rahatlıkla paylaşabilmekteler.", "Ekip, kararlarının arkasında durmakta.", "Ekip elemanları düzenli olarak verdikleri sözleri ve sorumluluklarını takip etmekteler.", "Ekip elemanları birbirlerini yargılamadan yapıcı geri bildirim sunmaktalar.", "Ekip elemanları ünvan ve statüye önem vermemekte (Bu ifadeye yüksek puan vermeniz ekip elemanlarının ünvan ve statüye önem VERMEDİĞİNİ göstermektedir.)", "Ekip elemanları başlangıçta hemfikir olmasalar dahi verilen grup kararlarına destek vermekteler."], "d": [{"n": "Güven", "o": "Güven Eksikliği", "items": [1, 6, 10, 13, 17, 22, 32, 33], "txt": ["Ekibiniz bireysel güçlü yanları, gelişim alanları ve yardım ihtiyacı hakkında gerekli dürüstlük ve açıklık seviyesine sahip değil.", "Ekibiniz bireysel güçlü yanları, gelişim alanları ve yardım ihtiyaçları hakkında kendi içlerinde daha açık ve dürüst bir ortam yaratmalı.", "Ekibiniz, açık ve dürüst olmanın ilke olduğu bir ortam yaratmış."], "f": "Güçlü yanlar, gelişim alanları ve yardım ihtiyaçları hakkında açıkça konuşabilecekleri güvenli bir ortam kurmak, ekibin en büyük kazanım alanı."}, {"n": "Yapıcı Çatışma", "o": "Çatışmaktan Korkmak", "items": [2, 4, 5, 7, 12, 18, 23, 27], "txt": ["Ekibiniz önemli konular hakkında çekinmeden tartışabilecek bir ortam sağlamıyor.", "Ekibiniz önemli konular hakkında çekinmeden tartışacak bir ortam yaratmalı.", "Ekibiniz önemli konular hakkında çekinmeden tartışma rahatlığına sahip."], "f": "Önemli konuların çekinmeden tartışıldığı bir ortam kurmak, kararların kalitesini doğrudan artırır."}, {"n": "Bağlılık", "o": "Bağlılık Eksikliği", "items": [11, 19, 24, 28, 30, 34, 38], "txt": ["Ekibiniz net kararlar benimseyemiyor. Bu da belirsizliğe sebebiyet veriyor.", "Ekibiniz net kararlar almakta zaman zaman zorlanabilir. Bu, kurum içerisinde belirsizliğe yol açabilir.", "Ekibiniz belirsizliğe çok az fırsat bırakarak net kararlar benimseme kabiliyetine sahip."], "f": "Kararları netleştirip herkesin sahiplenmesini sağlamak, belirsizliği azaltır ve ekibin hızını artırır."}, {"n": "Karşılıklı Hesap Sorma", "o": "Hesap Sorma", "items": [8, 16, 20, 21, 26, 35, 36], "txt": ["Ekibiniz performans ve davranışsal konularda birbirleri ile yüzleşmekten kaçınan kişilere sahip.", "Ekibiniz performans ve davranışsal konularda birbirleri ile yüzleşmekten kaçınan kişilere sahip olabilir.", "Ekibiniz performans ve davranışsal konularda diğerleri ile yüzleşmekten kaçınmıyor."], "f": "Performans ve davranış konularında birbirleriyle açıkça konuşmayı alışkanlık haline getirmek, ekibin standartlarını yükseltir."}, {"n": "Sonuçlara Odaklanma", "o": "Sonuçları Dikkate Almamak", "items": [3, 9, 14, 15, 25, 29, 31, 37], "txt": ["Ekibiniz bireysel veya bölümsel tanınma yahut egodan daha çok ortak başarıya değer vermeli.", "Ekibinizin elemanları ekibin ortak hedeflerine odaklanmaktan daha çok bireysel veya bölümsel tanınma ve egoya daha fazla önem veriyor olabilir.", "Ekibiniz bireysel tanınma ve statü kazanmadan daha çok ortak başarıya değer vermekte."], "f": "Ortak başarıyı bireysel veya bölümsel tanınmanın önüne koymak, ekibin ortak sonuçlarını güçlendirir."}]};
+const LAB=["Asla","Nadiren","Zaman zaman","Genellikle","Daima"],N=D.s.length,ID="mct_bes_aksaklik";
+const $=i=>document.getElementById(i);
+let st;try{st=JSON.parse(localStorage.getItem(ID)||"null")}catch(e){}
+if(!st||!st.a||st.a.length!==N)st={a:Array(N).fill(null),p:[],n:["","",""]};
+const save=()=>{try{localStorage.setItem(ID,JSON.stringify(st))}catch(e){}};
+$("band").innerHTML=`<b>${N}</b>İFADE`;
+D.s.forEach((t,i)=>{
+ const d=document.createElement("div");d.className="q";d.id="q"+i;
+ d.innerHTML=`<div class="qh"><h3 style="font-weight:500;color:var(--ink)"><span class="num">${i+1}</span>${t}</h3></div><div class="scale">`+
+ LAB.map((l,k)=>`<label><input type="radio" name="r${i}" value="${k+1}" onchange="pick(${i},${k+1})"><span>${k+1}<small>${l}</small></span></label>`).join("")+`</div>`;
+ $("qs").appendChild(d)});
+function pick(i,v){st.a[i]=v;upd()}
+function upd(){
+ let ok=0;
+ for(let i=0;i<N;i++){const v=st.a[i];document.querySelectorAll(`input[name=r${i}]`).forEach(r=>r.checked=+r.value===v);$("q"+i).className="q"+(v?" done":"");if(v)ok++}
+ $("prog").textContent=`${ok}/${N} ifade puanlandı`;$("go").disabled=ok<N;save()}
+function avgs(a){return D.d.map(d=>d.items.reduce((s,n)=>s+a[n-1],0)/d.items.length)}
+function lvl(x){return x>=3.75?2:x>=3.25?1:0}
+const LN=["Düşük","Orta","Yüksek"],LC=["l","m","h"],COLS=["#b3261e","#c58a2b","#2f7d4f"];
+function barRows(A,names){return A.map((x,k)=>`<div class="row"><span class="n" style="width:170px;font-size:.92rem">${k+1}. ${D.d[k].n}<small style="display:block;font-weight:400;color:var(--mut);font-size:.72rem">${D.d[k].o}</small></span><div class="track rel"><div class="fill" style="width:${(x-1)/4*100}%;background:${COLS[lvl(x)]}"></div><div class="mk" style="left:${(3.25-1)/4*100}%"></div><div class="mk" style="left:${(3.75-1)/4*100}%"></div></div><span class="v" style="width:46px">${x.toFixed(2)}</span><span class="lv ${LC[lvl(x)]}">${LN[lvl(x)]}</span></div>`).join("")}
+function show(){
+ const A=avgs(st.a),mn=Math.min(...A),low=D.d.filter((_,k)=>A[k]===mn).map(d=>d.n);
+ $("prof").innerHTML=`<div class="small">Gelişim önceliği (ortalaması en düşük alan)</div><h2 style="margin:4px 0 6px;color:var(--primary)">${low.join(" / ")}</h2><div class="small">Piramit sırası: ${D.d.map((d,k)=>`${d.n} ${A[k].toFixed(2)}`).join(" · ")}</div>`;
+ $("bars").innerHTML=barRows(A);
+ $("eval").innerHTML=D.d.map((d,k)=>`<div class="card dimcard" style="--c:${COLS[lvl(A[k])]}"><h3 style="margin-bottom:4px">${d.n} <small style="font-weight:400;color:var(--mut);font-size:.8rem">(${d.o})</small> <span class="lv ${LC[lvl(A[k])]}">${LN[lvl(A[k])]} · ${A[k].toFixed(2)}</span></h3>${lvl(A[k])===0?`<div><b style="color:var(--primary)">Mevcut durum:</b> ${d.txt[0]}</div><div style="margin-top:6px"><b style="color:var(--primary)">Gelişim fırsatı:</b> ${d.f}</div>`:`<div>${d.txt[lvl(A[k])]}</div>`}</div>`).join("");
+ ["n1","n2","n3"].forEach((id,i)=>{$(id).value=st.n[i]||"";$(id).oninput=()=>{st.n[i]=$(id).value;save()}});
+ renderTeam();
+ $("form").style.display="none";$("bar").style.display="none";$("res").style.display="block";scrollTo(0,0)}
+function addP(){const nm=$("pname").value.trim()||`Katılımcı ${st.p.length+1}`;st.p.push({n:nm,a:[...st.a]});$("pname").value="";save();renderTeam()}
+function rmP(i){st.p.splice(i,1);save();renderTeam()}
+function renderTeam(){
+ $("pl").innerHTML=st.p.map((p,i)=>`<span class="chip">${p.n.replace(/</g,"&lt;")} <button onclick="rmP(${i})" aria-label="sil">×</button></span>`).join("");
+ if(!st.p.length){$("team").innerHTML="";return}
+ const T=D.d.map((_,k)=>st.p.reduce((s,p)=>s+avgs(p.a)[k],0)/st.p.length);
+ $("team").innerHTML=`<p class="small">${st.p.length} katılımcının ortalaması</p>`+barRows(T)}
+function back(){$("form").style.display="";$("bar").style.display="";$("res").style.display="none";scrollTo(0,0)}
+function newP(){if(confirm("Mevcut cevaplar temizlensin ve yeni katılımcı başlasın mı? (Kayıtlı katılımcılar silinmez)")){st.a=Array(N).fill(null);upd();back()}}
+function resetAll(){if(confirm("Tüm cevaplar, kayıtlı katılımcılar ve notlar silinsin mi?")){st={a:Array(N).fill(null),p:[],n:["","",""]};upd();back()}}
+upd();
+</script></body></html>
